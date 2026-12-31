@@ -27,7 +27,7 @@ export const experiences: Experience[] = [
   {
     category: 'Evento',
     title: 'Feira das Profissões',
-    place: 'UFC Campus Itapajé',
+    place: 'UFC Campus do Pici - Fortaleza',
     period: '2025',
     description: 'Participação na feira.',
     images: ['events/feira-profissoes-2025-1.jpg', 'events/feira-profissoes-2025-2.jpg'],
