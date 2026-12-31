@@ -1,0 +1,181 @@
+[
+  {
+    "id": "fogo",
+    "title": "PELICAN / FOGO",
+    "kind": "Programa de extensão: time de pesquisa científica",
+    "role": "Voluntária (participação encerrada)",
+    "period": "2025 a 2026",
+    "status": "",
+    "summary": "PELICAN, Programa de Extensão em Infraestrutura para Computação Avançada. Digital Twins e UAVs no monitoramento de incêndios na Caatinga.",
+    "details": [],
+    "technologies": [
+      "Digital Twins",
+      "UAVs"
+    ],
+    "repoUrl": "",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "vitrine",
+    "title": "Vitrine de Projetos",
+    "kind": "Projeto acadêmico, UFC Campus Itapajé",
+    "role": "Product Owner e desenvolvedora front-end",
+    "period": "2026",
+    "status": "Projeto concluído",
+    "summary": "Site dos projetos do campus.",
+    "details": [],
+    "technologies": [
+      "React",
+      "TypeScript",
+      ".NET",
+      "PostgreSQL"
+    ],
+    "repoUrl": "https://github.com/suellen-candido/vitrine-de-projetos",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "pokedex",
+    "title": "PokeDex CODE",
+    "kind": "Projeto em equipe, Engenharia de Software",
+    "role": "UI/UX e Ops",
+    "period": "",
+    "status": "",
+    "summary": "Sistema de batalhas Pokémon desenvolvido com Scrum.",
+    "details": [],
+    "technologies": [
+      "Next.js",
+      "Node.js",
+      "MongoDB",
+      "Python",
+      "Docker"
+    ],
+    "repoUrl": "https://github.com/suellen-candido/PokeDex-CODE",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "turismo",
+    "title": "Portal de Turismo Local",
+    "kind": "Projeto em equipe",
+    "role": "Front-end e back-end",
+    "period": "",
+    "status": "",
+    "summary": "Página para divulgar destinos e reservar passeios.",
+    "details": [],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/suellen-candido/Portal-de-Turismo-Local-e-Reserva-de-Passeios",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "calc",
+    "title": "Calculadora RPC com Threads",
+    "kind": "Sistemas distribuídos",
+    "role": "",
+    "period": "",
+    "status": "",
+    "summary": "Calculadora cliente-servidor usando RPC e threads.",
+    "details": [],
+    "technologies": [
+      "C",
+      "RPC",
+      "Threads"
+    ],
+    "repoUrl": "https://github.com/suellen-candido/CALC-RPC-Threads",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "cadastro",
+    "title": "Cadastro com JavaScript",
+    "kind": "Projeto de estudo",
+    "role": "",
+    "period": "",
+    "status": "",
+    "summary": "Página de cadastro com validação de formulário.",
+    "details": [],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/suellen-candido/Cadastro-JS",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "archive",
+    "title": "SC Portfólio",
+    "kind": "Portfólio pessoal",
+    "role": "",
+    "period": "",
+    "status": "Em desenvolvimento...",
+    "summary": "Este portfólio, em formato de arquivo digital.",
+    "details": [],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "repoUrl": "",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": true
+  },
+  {
+    "id": "ecos",
+    "title": "Ecos da Serra",
+    "kind": "Jogo 2D (demo) em Godot",
+    "role": "",
+    "period": "",
+    "status": "Em desenvolvimento...",
+    "summary": "Terror e suspense ambientado em Guaramiranga.",
+    "details": [],
+    "technologies": [
+      "Godot"
+    ],
+    "repoUrl": "",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": false
+  },
+  {
+    "id": "resta21",
+    "title": "Resta 21: ROUGH LIKE!",
+    "kind": "Jogo em Godot",
+    "role": "",
+    "period": "",
+    "status": "Em desenvolvimento...",
+    "summary": "Resta 21 com eventos aleatórios que alteram a partida.",
+    "details": [],
+    "technologies": [
+      "Godot"
+    ],
+    "repoUrl": "",
+    "demoUrl": "",
+    "image": "",
+    "images": [],
+    "visible": false
+  }
+]

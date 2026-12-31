@@ -1,0 +1,52 @@
+[
+  {
+    "id": "usp-ml",
+    "name": "Introdução ao Machine Learning com Python",
+    "issuer": "USP (ESALQ)",
+    "kind": "Curso de extensão (difusão)",
+    "category": "IA e Machine Learning",
+    "issued": "2026-04-02",
+    "expires": "",
+    "credentialId": "XLEU-D6MU-88KZ-I239",
+    "url": "https://lnkd.in/p/e-R8Ct_v",
+    "image": "",
+    "skills": [
+      "Machine Learning",
+      "Python"
+    ]
+  },
+  {
+    "id": "nvidia-dl",
+    "name": "Deep Learning",
+    "issuer": "NVIDIA",
+    "kind": "",
+    "category": "IA e Machine Learning",
+    "issued": "2025-09",
+    "expires": "",
+    "credentialId": "",
+    "url": "https://learn.nvidia.com/certificates?id=qnyESNrITqiwa75vhqdOTg",
+    "image": "",
+    "skills": [
+      "Deep Learning"
+    ]
+  },
+  {
+    "id": "rocketseat-web",
+    "name": "Fundamentos da programação web",
+    "issuer": "Rocketseat",
+    "kind": "Curso (12 h)",
+    "category": "Desenvolvimento",
+    "issued": "2023-10-22",
+    "expires": "",
+    "credentialId": "cb5c865a-65c0-4c68-8441-acc771b8de4e",
+    "url": "https://app.rocketseat.com.br/certificates/cb5c865a-65c0-4c68-8441-acc771b8de4e",
+    "image": "",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "GitHub"
+    ]
+  }
+]

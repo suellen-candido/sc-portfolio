@@ -1,0 +1,33 @@
+[
+  {
+    "id": "genai",
+    "title": "Otimização de Algoritmos de IA Generativa",
+    "program": "Iniciação científica (PIBIC), UFC · Bolsista",
+    "period": "2025 a 2026",
+    "summary": "Pesquisa sobre otimização de algoritmos de Inteligência Artificial Generativa.",
+    "images": [
+      "events/encontros-2025-1.jpg",
+      "events/encontros-2026-1.jpg"
+    ]
+  },
+  {
+    "id": "drift",
+    "title": "Mitigação do drift de modelo",
+    "program": "Iniciação científica (PIBIC), UFC · Bolsista",
+    "period": "2026 a 2027",
+    "summary": "Pesquisa sobre formas de mitigar o drift em modelos.",
+    "images": []
+  },
+  {
+    "id": "workshop-lasp",
+    "title": "Desafios no Desenvolvimento de Soluções com UAV e Digital Twins",
+    "program": "I Workshop de Iniciação Científica LASP/INCT Signals",
+    "period": "17 de agosto de 2026",
+    "summary": "Apresentação sobre o uso de drones e gêmeos digitais no monitoramento ambiental, com foco na detecção precoce de queimadas.",
+    "images": [
+      "research/workshop-programacao.png",
+      "research/workshop-apresentacao.jpg"
+    ],
+    "url": "https://itapaje.ufc.br/pt/noticias/alunas-do-campus-de-itapaje-apresentam-trabalhos-no-i-workshop-de-iniciacao-cientifica-laspinct-signals"
+  }
+]
