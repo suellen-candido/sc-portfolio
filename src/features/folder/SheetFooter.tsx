@@ -19,23 +19,23 @@ export function SheetFooter({ current, onSelect }: Props) {
       {previous && (
         <ArchiveButton
           variant="quiet"
-          className="-ml-3 px-3"
+          className="nudge-back -ml-3 px-3"
           aria-label={`Divisória anterior: ${previous.label}`}
           onClick={() => onSelect(previous.id)}
         >
-          <ArrowLeft aria-hidden="true" className="size-4" />
+          <ArrowLeft aria-hidden="true" className="nudge-left size-4" />
           {previous.label}
         </ArchiveButton>
       )}
       {next && (
         <ArchiveButton
           variant="quiet"
-          className="-mr-3 ml-auto px-3"
+          className="nudge -mr-3 ml-auto px-3"
           aria-label={`Próxima divisória: ${next.label}`}
           onClick={() => onSelect(next.id)}
         >
           {next.label}
-          <ArrowRight aria-hidden="true" className="size-4" />
+          <ArrowRight aria-hidden="true" className="nudge-x size-4" />
         </ArchiveButton>
       )}
     </div>

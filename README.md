@@ -48,7 +48,7 @@ Some of the technologies and tools I study and work with:
 ## ୨୧ Connect with me
 
 - **LinkedIn:** [Suellen Cândido](https://www.linkedin.com/in/suellencandido/)
-- **GitHub:** [My GitHub profile](https://github.com/SEU-USUARIO)
+- **GitHub:** [suellen-candido](https://github.com/suellen-candido)
 
 ---
 

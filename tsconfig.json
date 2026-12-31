@@ -22,5 +22,11 @@
   },
   "include": [
     "src"
+  ],
+  "exclude": [
+    "src/**/*.screen",
+    "src/**/*.design",
+    "src/**/*.canvas",
+    "src/shared"
   ]
 }

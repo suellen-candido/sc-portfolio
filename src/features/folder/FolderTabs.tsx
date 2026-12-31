@@ -31,7 +31,7 @@ export function FolderTabs({ current, onSelect }: Props) {
   return (
     <nav
       aria-label="Divisórias"
-      className="sticky top-0 z-20 bg-paper pt-2 md:relative md:top-auto md:z-auto md:col-start-2 md:row-start-1 md:bg-transparent md:pt-0"
+      className="sticky top-0 z-20 bg-paper/90 pt-2 backdrop-blur-sm md:relative md:top-auto md:z-auto md:col-start-2 md:row-start-1 md:bg-transparent md:pt-0"
     >
       {sections.map((item, index) => (
         <span
@@ -52,8 +52,8 @@ export function FolderTabs({ current, onSelect }: Props) {
           return (
             <li
               key={item.id}
-              className="flex-auto md:flex-none md:pl-(--edge)"
-              style={{ '--edge': `${index * EDGE}px` } as React.CSSProperties}
+              className="tab-in flex-auto md:flex-none md:pl-(--edge)"
+              style={{ '--edge': `${index * EDGE}px`, '--i': index } as React.CSSProperties}
             >
               <button
                 type="button"
@@ -67,7 +67,7 @@ export function FolderTabs({ current, onSelect }: Props) {
                 }`}
               >
                 {item.label}
-                {active && <Sparkle className="hidden size-3.5 shrink-0 text-[#f0508c] lg:block" />}
+                {active && <Sparkle className="twinkle hidden size-3.5 shrink-0 text-section-ink lg:block" />}
               </button>
             </li>
           )

@@ -38,9 +38,9 @@ export function TechnologiesSection() {
       {groups.map((group) => (
         <Block key={group.title} title={group.title}>
           {group.note && <p className="mb-3 max-w-2xl text-sm leading-relaxed">{group.note}</p>}
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="skills grid gap-2 sm:grid-cols-2">
             {group.skills.map((skill) => (
-              <li key={skill.name} className="rounded-paper border border-rule px-3 py-2.5">
+              <li key={skill.name} className="depth rounded-paper border border-rule px-3 py-2.5">
                 <p className="leading-snug font-medium">{skill.name}</p>
                 {skill.level && (
                   <p className="mt-1 inline-block rounded-paper bg-section/40 px-1.5 text-xs font-medium text-section-ink">

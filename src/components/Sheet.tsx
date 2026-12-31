@@ -2,15 +2,26 @@
 import type React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
-import { WashiTape } from './decor'
-import type { SectionId } from '../data/sections'
+import { GoldenSpiral } from './celestial/GoldenSpiral'
+import { Sparkle, WashiTape } from './decor'
+import { sections, type SectionId } from '../data/sections'
 
-export function SheetHeading({ section, title, subtitle }: { section: SectionId; title: string; subtitle: string }) {
+export function SheetHeading({ section, title, subtitle }: { section: SectionId | 'lattes'; title: string; subtitle: string }) {
+  // A espiral ganha um termo de Fibonacci a cada divisória.
+  const terms = sections.findIndex((item) => item.id === section) + 3
   return (
     <>
-      <WashiTape tone={section} className="absolute -top-14 right-2 w-28 rotate-3 md:-top-16" />
-      <h1 className="text-4xl leading-none md:text-5xl">{title}</h1>
-      <p className="mt-3 text-ink-soft">{subtitle}</p>
+      <WashiTape tone={section as SectionId} className="absolute -top-14 right-2 w-28 rotate-3 md:-top-16" />
+      <header className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="heading-in text-4xl leading-none md:text-5xl">{title}</h1>
+          <p className="mt-3 text-ink-soft">{subtitle}</p>
+        </div>
+        <span aria-hidden="true" className="relative mt-1 hidden shrink-0 min-[400px]:block">
+          <GoldenSpiral upto={terms} fit weight={1 / 55} className="spiral-glyph h-16 w-24 md:h-20 md:w-32" />
+          <Sparkle className="twinkle absolute -top-2 -right-2 size-4 text-gold" />
+        </span>
+      </header>
     </>
   )
 }
@@ -58,10 +69,10 @@ export function ExternalLink({ href, children }: { href: string; children: React
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-1 font-medium wrap-anywhere underline decoration-ink-soft/50 underline-offset-4 hover:decoration-ink"
+      className="nudge inline-flex min-h-11 items-center gap-1 font-medium wrap-anywhere underline decoration-ink-soft/50 underline-offset-4 hover:decoration-ink"
     >
       {children}
-      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+      <ArrowUpRight aria-hidden="true" className="nudge-up size-4 shrink-0" />
       <span className="sr-only"> (abre em nova aba)</span>
     </a>
   )

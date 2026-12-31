@@ -21,7 +21,7 @@ export function ResearchSection() {
         <article
           key={item.id}
           aria-labelledby={`research-${item.id}`}
-          className="mt-9 rounded-paper border border-section-ink/30 bg-section/35 p-5"
+          className="orbit mt-9 rounded-paper border border-section-ink/30 bg-section/35 p-5"
         >
           <p className="text-sm font-medium text-section-ink">{item.program}</p>
           <h2 id={`research-${item.id}`} className="mt-1 text-2xl leading-tight md:text-3xl">

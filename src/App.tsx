@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
-import { FIRST_SECTION, toSectionId, type SectionId } from './data/sections'
+import { Atmosphere } from './components/celestial/Atmosphere'
+import { FIBONACCI } from './components/celestial/spiral'
+import { FIRST_SECTION, sections, toSectionId, type SectionId } from './data/sections'
 import { BadgePage } from './features/badge/BadgePage'
 import { FolderPage } from './features/folder/FolderPage'
 
@@ -31,27 +33,36 @@ export function App() {
     window.scrollTo(0, 0)
   }
 
+  // No crachá a espiral aparece inteira; na pasta, cresce conforme a divisória.
+  const upto =
+    route.page === 'badge'
+      ? FIBONACCI.length
+      : sections.findIndex((item) => item.id === (route.section ?? lastSection)) + 3
+
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={route.page}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, transition: { duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] } }}
-        exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.18 } }}
-      >
-        {route.page === 'folder' ? (
-          <FolderPage
-            section={route.section ?? lastSection}
-            onSectionChange={(next) => {
-              window.location.hash = `/pasta/${next}`
-            }}
-            onBack={() => goTo('/')}
-          />
-        ) : (
-          <BadgePage onOpenFolder={(chosen) => goTo(`/pasta/${chosen ?? lastSection}`)} />
-        )}
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <Atmosphere upto={upto} />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={route.page}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: reduceMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.18 } }}
+        >
+          {route.page === 'folder' ? (
+            <FolderPage
+              section={route.section ?? lastSection}
+              onSectionChange={(next) => {
+                window.location.hash = `/pasta/${next}`
+              }}
+              onBack={() => goTo('/')}
+            />
+          ) : (
+            <BadgePage onOpenFolder={(chosen) => goTo(`/pasta/${chosen ?? lastSection}`)} />
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </>
   )
 }
 

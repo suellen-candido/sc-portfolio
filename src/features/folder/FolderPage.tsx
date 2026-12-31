@@ -30,7 +30,7 @@ export function FolderPage({ section, onSectionChange, onBack }: Props) {
   return (
     <main
       data-section={section}
-      className="min-h-screen bg-paper paper-texture px-2 pt-3 pb-8 md:px-10 md:pt-6 md:pb-12"
+      className="min-h-screen px-2 pt-3 pb-8 md:px-10 md:pt-6 md:pb-12"
     >
       <div className="relative mx-auto max-w-6xl">
         <header className="flex items-center justify-between gap-4 px-2 pb-1 md:items-end md:px-0 md:pb-0">
@@ -49,26 +49,27 @@ export function FolderPage({ section, onSectionChange, onBack }: Props) {
           {/* Capa da pasta */}
           <div
             aria-hidden="true"
-            className="absolute inset-y-0 right-22 -left-4 hidden rounded-lg border border-rule bg-paper-deep shadow-sheet md:block lg:right-28"
+            className="absolute inset-y-0 right-22 -left-4 hidden rounded-lg border border-rule bg-paper-deep/80 shadow-sheet md:block lg:right-28"
           />
 
           <FolderTabs current={section} onSelect={onSectionChange} />
 
           {/* A borda colorida é a divisória ativa, sob a folha */}
           <div className="relative bg-section pt-2 transition-colors duration-200 ease-paper md:col-start-1 md:row-start-1 md:rounded-l-paper md:pt-2.5 md:pr-2.5">
-            <article className="relative flex min-h-[34rem] flex-col rounded-paper bg-sheet px-5 pt-8 pb-5 shadow-scrap md:min-h-[45rem] md:pt-10 md:pr-10 md:pl-16 lg:pr-14 lg:pl-20">
+            <article className="sheet relative flex min-h-[34rem] flex-col rounded-paper bg-sheet px-5 pt-8 pb-5 shadow-scrap md:min-h-[45rem] md:pt-10 md:pr-10 md:pl-16 lg:pr-14 lg:pl-20">
               <PunchedHoles />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={section}
-                  className="relative flex-1"
-                  initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+                  className="section-content relative flex-1"
+                  initial={{ opacity: 0, x: reduceMotion ? 0 : 28, rotate: reduceMotion ? 0 : 0.6 }}
                   animate={{
                     opacity: 1,
-                    y: 0,
+                    x: 0,
+                    rotate: 0,
                     transition: { duration: reduceMotion ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] },
                   }}
-                  exit={{ opacity: 0, transition: { duration: reduceMotion ? 0 : 0.12 } }}
+                  exit={{ opacity: 0, x: reduceMotion ? 0 : -18, transition: { duration: reduceMotion ? 0 : 0.14 } }}
                 >
                   <Section />
                 </motion.div>

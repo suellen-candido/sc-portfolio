@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
-import { Lanyard, PaperLabel } from '../../components/decor'
+import { GoldenSpiral } from '../../components/celestial/GoldenSpiral'
+import { Lanyard, PaperLabel, Sparkle } from '../../components/decor'
 import { ArchiveButton } from '../../components/ArchiveButton'
 import { ThemeToggle } from '../../components/ThemeToggle'
 import { profile } from '../../data/profile'
@@ -19,13 +20,13 @@ export function BadgePage({ onOpenFolder }: Props) {
   const { leaving, open } = useOpenFolder(onOpenFolder)
   const [firstName, ...lastNames] = profile.name.split(' ')
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-paper paper-texture px-4 pt-20 pb-10 sm:px-8">
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 pt-20 pb-10 sm:px-8">
       <ThemeToggle className="absolute top-4 right-4 z-30" />
       <div className="rise relative isolate w-full max-w-md sm:max-w-2xl lg:max-w-[1168px] lg:pr-32">
         {/* A pasta, atrás do crachá */}
         <div className="relative z-10 rounded-md bg-paper-deep px-4 pt-9 shadow-sheet sm:px-6 xl:px-10">
           <article
-            className={`relative rounded-xl bg-sheet px-6 pt-5 pb-8 shadow-lift transition-[transform,opacity] duration-300 ease-paper sm:px-8 xl:px-12 xl:pb-10 ${
+            className={`sheet relative rounded-xl bg-sheet px-6 pt-5 pb-8 shadow-lift transition-[transform,opacity] duration-300 ease-paper sm:px-8 xl:px-12 xl:pb-10 ${
               leaving ? '-translate-y-10 opacity-0' : ''
             }`}
           >
@@ -45,10 +46,13 @@ export function BadgePage({ onOpenFolder }: Props) {
             <div className="mt-7 grid gap-8 sm:grid-cols-[180px_1fr] lg:grid-cols-[200px_1fr_180px] xl:grid-cols-[232px_1fr_188px] xl:gap-x-10">
               <div className="flex items-end justify-between gap-4 sm:block">
                 <PhotoFrame src={profile.photo} alt={profile.photoAlt} name={profile.name} />
-                <img src="assets/brilhos.png" alt="" className="mr-3 h-32 w-auto sm:hidden" />
+                <img src="assets/brilhos.png" alt="" className="float h-auto max-h-32 w-auto min-w-0 flex-shrink object-contain sm:hidden" />
               </div>
 
-              <div className="min-w-0">
+              <div className="relative isolate min-w-0">
+                <GoldenSpiral className="hero-spiral absolute inset-0 -z-10 size-full" />
+                <Sparkle className="twinkle absolute top-1 right-2 size-5 text-gold" />
+                <Sparkle outline className="twinkle twinkle-late absolute top-12 right-10 size-3 text-gold" />
                 <h1 className="text-[3.25rem] leading-[0.95] tracking-[-0.02em] lg:text-6xl lg:leading-[0.95] xl:text-7xl xl:leading-[0.95]">
                   <span className="block">{firstName}</span> {lastNames.join(' ')}
                 </h1>
@@ -89,7 +93,7 @@ export function BadgePage({ onOpenFolder }: Props) {
               <div className="flex flex-col border-t border-rule pt-7 sm:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                 <LinkedInCode url={profile.linkedinUrl} />
                 <div className="relative mx-auto mt-auto hidden pt-6 lg:block">
-                  <img src="assets/brilhos.png" alt="" className="h-36 w-auto" />
+                  <img src="assets/brilhos.png" alt="" className="float h-36 w-auto" />
                 </div>
               </div>
             </div>
@@ -99,9 +103,10 @@ export function BadgePage({ onOpenFolder }: Props) {
             <p className="text-center font-hand text-2xl leading-none text-ink-soft">
               o arquivo completo está aqui dentro
             </p>
-            <ArchiveButton onClick={() => open()}>
+            <ArchiveButton className="nudge relative" onClick={() => open()}>
               Abrir a pasta
-              <ArrowRight aria-hidden="true" className="size-4" />
+              <ArrowRight aria-hidden="true" className="nudge-x size-4" />
+              <Sparkle className="button-star size-3.5" />
             </ArchiveButton>
           </div>
         </div>

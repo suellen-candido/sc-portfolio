@@ -16,7 +16,7 @@ export function LinkedInCode({ url }: Props) {
           size={148}
           level="M"
           marginSize={4}
-          fgColor="#35292e"
+          fgColor="#2c2448"
           bgColor="#ffffff"
           className="size-32 shrink-0 rounded-paper border border-rule lg:size-37"
         />

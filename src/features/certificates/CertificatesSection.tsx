@@ -35,11 +35,11 @@ export function CertificatesSection() {
         {shown.length} {shown.length === 1 ? 'registro' : 'registros'}
       </p>
 
-      <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+      <ul className="certificates mt-4 grid gap-4 lg:grid-cols-2">
         {shown.map((item) => (
           <li
             key={item.id}
-            className="flex flex-col rounded-paper border border-rule border-t-4 border-t-section p-4 shadow-scrap"
+            className="depth flex flex-col rounded-paper border border-rule border-t-4 border-t-section p-4 shadow-scrap"
           >
             {safeImage(item.image) && (
               <img

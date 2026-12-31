@@ -16,42 +16,42 @@
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-hand: 'Caveat', cursive;
 
-  /* Papel e tinta */
-  --color-paper: #fff7f0;
-  --color-paper-deep: #ffe7e2;
-  --color-sheet: #fffdfb;
-  --color-rule: #f3d3d3;
-  --color-ink: #3a2a35;
-  --color-ink-soft: #6d5563;
+  /* Papel e tinta: off-white lavanda e tinta índigo */
+  --color-paper: #f7f2fb;
+  --color-paper-deep: #efe4f7;
+  --color-sheet: #fffcfa;
+  --color-rule: #e2d6ee;
+  --color-ink: #322a52;
+  --color-ink-soft: #625a7e;
 
-  /* Divisórias. Os tons -ink são a versão escura, legível, de cada pastel */
-  --color-education: #ffc0d3;
-  --color-education-ink: #9b1d4e;
-  --color-certificates: #c3f0ae;
-  --color-certificates-ink: #2d5f16;
-  --color-technologies: #d9c6ff;
-  --color-technologies-ink: #4e2d9e;
-  --color-research: #ffcda3;
-  --color-research-ink: #8a3c0a;
-  --color-projects: #ffb5b0;
-  --color-projects-ink: #8f222b;
-  --color-about: #ffef8a;
-  --color-about-ink: #665000;
-  --color-experience: #b5dcff;
-  --color-experience-ink: #124f89;
-  --color-lattes: #aef0da;
-  --color-lattes-ink: #0d5f49;
-  --color-gold: #e0a800;
+  /* Divisórias, na família lavanda, rosa e dourado. Os tons -ink são legíveis sobre cada uma */
+  --color-education: #ffa3cc;
+  --color-education-ink: #560a2e;
+  --color-certificates: #95d5ff;
+  --color-certificates-ink: #052c4d;
+  --color-technologies: #eea6f8;
+  --color-technologies-ink: #420650;
+  --color-research: #ffb39c;
+  --color-research-ink: #4f1605;
+  --color-projects: #c5adff;
+  --color-projects-ink: #1f0752;
+  --color-about: #ffe07c;
+  --color-about-ink: #473300;
+  --color-experience: #b0bbff;
+  --color-experience-ink: #10164f;
+  --color-lattes: #dfe0f4;
+  --color-lattes-ink: #3b3d78;
+  --color-gold: #b48a3c;
 
   /* Botânica e metal das peças decorativas */
-  --color-leaf: #b4dc92;
-  --color-stem: #7eab62;
-  --color-clip: #dc8ea0;
+  --color-leaf: #c9bde8;
+  --color-stem: #8f7fc0;
+  --color-clip: #c6a15a;
 
   /* Sombras de papel: curtas, quentes, sem brilho */
-  --shadow-scrap: 0 1px 2px rgb(84 60 52 / 0.14);
-  --shadow-sheet: 0 1px 2px rgb(84 60 52 / 0.1), 0 10px 28px -12px rgb(84 60 52 / 0.22);
-  --shadow-lift: 0 2px 4px rgb(84 60 52 / 0.12), 0 18px 36px -14px rgb(84 60 52 / 0.28);
+  --shadow-scrap: 0 1px 2px rgb(66 48 112 / 0.14);
+  --shadow-sheet: 0 1px 2px rgb(66 48 112 / 0.1), 0 10px 28px -12px rgb(66 48 112 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(66 48 112 / 0.12), 0 18px 36px -14px rgb(66 48 112 / 0.28);
 
   --radius-paper: 3px;
   --ease-paper: cubic-bezier(0.23, 1, 0.32, 1);
@@ -101,35 +101,35 @@
   --section-ink: var(--color-projects-ink);
 }
 
-/* Tema escuro: grafite, com lavanda, rosa, creme e dourado envelhecido. */
+/* Tema escuro: céu noturno, com lavanda, rosa, creme e dourado. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-paper: #19171b;
-  --color-paper-deep: #100f12;
-  --color-sheet: #242126;
-  --color-rule: #47404a;
-  --color-ink: #f2eadf;
-  --color-ink-soft: #bfb3bb;
-  --color-education: #73304d;
-  --color-education-ink: #f4cbdc;
-  --color-certificates: #3d5a2a;
-  --color-certificates-ink: #dde3ad;
-  --color-technologies: #4b3588;
-  --color-technologies-ink: #dccff7;
-  --color-research: #77431f;
-  --color-research-ink: #f6ceb4;
-  --color-projects: #7a3038;
-  --color-projects-ink: #f2c5ca;
-  --color-about: #66560f;
-  --color-about-ink: #eedca6;
-  --color-experience: #1f4a78;
-  --color-experience-ink: #c9dbf5;
-  --color-lattes: #1c5c4b;
-  --color-lattes-ink: #bdf3e1;
-  --color-gold: #c9a75c;
-  --color-leaf: #7f8a5e;
-  --color-stem: #9aa478;
-  --color-clip: #b39591;
+  --color-paper: #15112a;
+  --color-paper-deep: #1d1836;
+  --color-sheet: #262043;
+  --color-rule: #453c6b;
+  --color-ink: #f3eefc;
+  --color-ink-soft: #bfb6da;
+  --color-education: #ff7ab5;
+  --color-education-ink: #560a2e;
+  --color-certificates: #5cc2ff;
+  --color-certificates-ink: #052c4d;
+  --color-technologies: #e679f5;
+  --color-technologies-ink: #420650;
+  --color-research: #ff9270;
+  --color-research-ink: #4f1605;
+  --color-projects: #ad8bff;
+  --color-projects-ink: #1f0752;
+  --color-about: #ffd23f;
+  --color-about-ink: #473300;
+  --color-experience: #8b9aff;
+  --color-experience-ink: #10164f;
+  --color-lattes: #35376a;
+  --color-lattes-ink: #dcddf7;
+  --color-gold: #d9b668;
+  --color-leaf: #6f629c;
+  --color-stem: #a597d2;
+  --color-clip: #b99a5e;
 }
 
 /* Fibra de papel, quase imperceptível. Usar junto de uma cor: "bg-paper paper-texture" */
@@ -146,15 +146,6 @@
   .theme-icon {
     display: flex;
     animation: turn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  /* Cartões entram conforme aparecem na rolagem, onde o navegador permite. */
-  @supports (animation-timeline: view()) {
-    article article,
-    article section {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90px;
-    }
   }
 }
 @keyframes rise {

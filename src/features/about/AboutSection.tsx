@@ -45,7 +45,7 @@ export function AboutSection() {
       <Block title="Idiomas">
         <ul className="grid gap-3 sm:grid-cols-2">
           {languages.map((language) => (
-            <li key={language.name} className="rounded-paper border border-rule px-4 py-3">
+            <li key={language.name} className="depth rounded-paper border border-rule px-4 py-3">
               <p className="font-serif text-xl">{language.name}</p>
               <p className="text-sm">{language.status}</p>
             </li>

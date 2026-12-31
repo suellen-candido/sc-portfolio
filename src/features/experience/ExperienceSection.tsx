@@ -10,7 +10,7 @@ export function ExperienceSection() {
         title="Experience"
         subtitle="Pesquisa, produto, projetos e atividades acadêmicas"
       />
-      <ol className="mt-9 border-l-2 border-section">
+      <ol className="timeline mt-9">
         {experiences.map((item) => (
           <li key={item.title} className="relative pb-8 pl-6 last:pb-0">
             <span

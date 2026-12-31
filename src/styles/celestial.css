@@ -1,0 +1,560 @@
+/* ------------------------------------------------------------------
+   Camada celeste e matemática: céu de fundo, espiral, pastas e movimento.
+   ------------------------------------------------------------------ */
+:root {
+  --sky-star: #7d67c4;
+  --sky-line: rgb(125 103 196 / 0.3);
+  --sky-nebula-a: rgb(183 164 230 / 0.55);
+  --sky-nebula-b: rgb(243 197 217 / 0.6);
+  --sky-nebula-c: rgb(246 222 170 / 0.45);
+}
+:root[data-theme='dark'] {
+  --sky-star: #e4dcff;
+  --sky-line: rgb(205 190 255 / 0.22);
+  --sky-nebula-a: rgb(118 90 200 / 0.4);
+  --sky-nebula-b: rgb(176 82 138 / 0.26);
+  --sky-nebula-c: rgb(190 150 70 / 0.14);
+}
+
+/* ---------- cores das divisórias no escuro ----------
+   Abas, bordas e pastas ficam vivas; dentro da folha o tom é rebaixado e o texto clareia. */
+[data-section='education'] {
+  --tone: var(--color-education);
+}
+[data-section='certificates'] {
+  --tone: var(--color-certificates);
+}
+[data-section='technologies'] {
+  --tone: var(--color-technologies);
+}
+[data-section='research'] {
+  --tone: var(--color-research);
+}
+[data-section='projects'] {
+  --tone: var(--color-projects);
+}
+[data-section='about'] {
+  --tone: var(--color-about);
+}
+[data-section='experience'] {
+  --tone: var(--color-experience);
+}
+:root[data-theme='dark'] .sheet {
+  --section: color-mix(in srgb, var(--tone, var(--color-projects)) 36%, var(--color-sheet));
+  --section-ink: color-mix(in srgb, var(--tone, var(--color-projects)) 45%, white);
+}
+:root[data-theme='dark'] .sheet .text-education-ink {
+  color: var(--color-ink);
+}
+:root[data-theme='dark'] ::selection {
+  background-color: #5b429c;
+}
+
+/* ---------- céu ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --px: 0;
+  --py: 0;
+  --sy: 0;
+}
+.sky-nebula {
+  position: absolute;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+}
+.sky-nebula-a {
+  top: -45vmax;
+  left: -30vmax;
+  background: radial-gradient(closest-side, var(--sky-nebula-a), transparent);
+}
+.sky-nebula-b {
+  right: -40vmax;
+  bottom: -40vmax;
+  background: radial-gradient(closest-side, var(--sky-nebula-b), transparent);
+}
+.sky-nebula-c {
+  top: -20vmax;
+  right: -35vmax;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(closest-side, var(--sky-nebula-c), transparent);
+}
+.sky-layer {
+  position: absolute;
+  translate: calc(var(--px) * var(--depth, -14px)) calc(var(--py) * var(--depth, -14px) - var(--sy) * var(--lift, 0.03px));
+  transition: translate 0.4s ease-out;
+}
+.sky-spiral {
+  --depth: -30px;
+  --lift: 0.06px;
+  width: max(62rem, 92vw);
+  aspect-ratio: 1.618;
+  right: -16vw;
+  bottom: -14vh;
+  opacity: 0.75;
+}
+.sky-circuit-a,
+.sky-circuit-b {
+  width: 9rem;
+}
+.sky-circuit-a {
+  --depth: -22px;
+  left: 0;
+  top: 40%;
+}
+.sky-circuit-b {
+  --depth: -40px;
+  right: 0;
+  top: 8%;
+  transform: scaleX(-1);
+}
+.sky-code {
+  --depth: -48px;
+  --lift: 0.1px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--sky-star);
+  opacity: 0.6;
+}
+.circuit-line {
+  stroke: var(--sky-line);
+  stroke-width: 1.2;
+}
+.circuit-pulse {
+  stroke: var(--color-gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 3 97;
+  opacity: 0;
+}
+.circuit-node {
+  stroke: var(--color-gold);
+  fill: var(--color-paper);
+}
+
+/* ---------- espiral ---------- */
+.spiral-square {
+  stroke: var(--sky-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.35;
+  transition: opacity 0.6s;
+}
+.spiral-arc {
+  stroke: var(--color-gold);
+  stroke-width: var(--stroke);
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.spiral-turn[data-on] .spiral-square {
+  opacity: 1;
+}
+.spiral-turn[data-on] .spiral-arc {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.spiral-number {
+  fill: var(--sky-star);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: var(--font-serif);
+  font-style: italic;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.spiral-turn[data-on] .spiral-number {
+  opacity: 0.7;
+}
+.hero-spiral {
+  opacity: 0.48;
+}
+.spiral-glyph .spiral-turn[data-on] .spiral-square {
+  opacity: 0.55;
+}
+
+/* ---------- papel e profundidade ---------- */
+.sheet {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 28%, transparent),
+    var(--shadow-lift);
+}
+.depth {
+  position: relative;
+  background-color: var(--color-sheet);
+  transition:
+    translate 0.3s var(--ease-paper),
+    box-shadow 0.3s var(--ease-paper);
+}
+@media (hover: hover) {
+  .depth:hover {
+    translate: 0 -4px;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-gold) 55%, transparent),
+      var(--shadow-lift);
+  }
+}
+
+/* ---------- pastas ---------- */
+.folder {
+  position: relative;
+  display: flex;
+  min-height: 14rem;
+  perspective: 900px;
+}
+.folder > span {
+  position: absolute;
+  pointer-events: none;
+}
+.folder-back {
+  inset: 0;
+  border-radius: 0 0.75rem 0.75rem 0.75rem;
+  background: color-mix(in srgb, var(--color-section) 88%, var(--color-section-ink));
+}
+/* A aba */
+.folder-back::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 38.2%;
+  height: 0.9rem;
+  background: inherit;
+  clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+  border-radius: 0.6rem 0 0 0;
+  transition: translate 0.4s var(--ease-paper);
+}
+.folder-paper {
+  inset: 0.6rem 0.7rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-sheet);
+  box-shadow: var(--shadow-scrap);
+  transition:
+    translate 0.45s var(--ease-paper),
+    rotate 0.45s var(--ease-paper);
+}
+.folder-front {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 0.75rem;
+  padding: 0.9rem 1rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-section-ink) 22%, transparent);
+  border-radius: 0.5rem 0.5rem 0.75rem 0.75rem;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--color-section) 45%, var(--color-sheet)), var(--color-section));
+  transform-origin: 50% 100%;
+  box-shadow: 0 -4px 12px -8px rgb(66 48 112 / 0.35);
+  transition:
+    transform 0.45s var(--ease-paper),
+    box-shadow 0.45s var(--ease-paper);
+}
+/* No claro, a capa dilui a cor viva das divisórias para o texto respirar */
+:root:not([data-theme='dark']) .folder-front {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--color-section) 22%, var(--color-sheet)), color-mix(in srgb, var(--color-section) 58%, var(--color-sheet)));
+}
+/* A pasta inteira é clicável pelo botão do título */
+.folder-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.folder-toggle:focus-visible {
+  outline: none;
+}
+.folder:has(.folder-toggle:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+@media (hover: hover) {
+  .folder:hover .folder-front {
+    transform: rotateX(-9deg);
+  }
+  .folder:hover .folder-paper-a {
+    translate: 0 -0.55rem;
+    rotate: -1.2deg;
+  }
+  .folder:hover .folder-paper-b {
+    translate: 0 -0.25rem;
+    rotate: 1deg;
+  }
+}
+.folder[data-open] .folder-front {
+  transform: rotateX(-24deg);
+  box-shadow: 0 -12px 22px -10px rgb(66 48 112 / 0.45);
+}
+.folder[data-open] .folder-back::before {
+  translate: 0 -0.3rem;
+}
+.folder[data-open] .folder-paper-a {
+  translate: -0.2rem -1.5rem;
+  rotate: -2.6deg;
+}
+.folder[data-open] .folder-paper-b {
+  translate: 0.25rem -0.85rem;
+  rotate: 2deg;
+}
+.folder-star {
+  transition:
+    rotate 0.5s var(--ease-paper),
+    scale 0.5s var(--ease-paper);
+}
+.folder:hover .folder-star,
+.folder[data-open] .folder-star {
+  rotate: 90deg;
+  scale: 1.35;
+}
+.folder-sheet {
+  margin: 2px;
+  padding: 1.25rem;
+  border: 1px solid var(--color-rule);
+  border-top: 4px solid var(--color-section);
+  border-radius: 0.5rem;
+  background: var(--color-sheet);
+  box-shadow: var(--shadow-scrap);
+  scroll-margin: 5rem;
+}
+
+/* No escuro as capas são claras e vivas, como no modo claro */
+:root[data-theme='dark'] .folder-back {
+  background: color-mix(in srgb, var(--tone) 68%, #1d1836);
+}
+:root[data-theme='dark'] .folder-front {
+  --color-sheet: #fffcfa;
+  --section-ink: #1f0752;
+  color: #1c1240;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 68%, white), var(--tone));
+}
+:root[data-theme='dark'] .folder-star {
+  color: #2a1466;
+}
+
+/* ---------- linha do tempo ---------- */
+.timeline {
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(var(--color-gold), var(--color-section) 30%);
+  transform-origin: top;
+}
+
+/* ---------- movimento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sky-nebula-a {
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  .sky-nebula-b {
+    animation: drift 34s ease-in-out infinite alternate-reverse;
+  }
+  .sky-nebula-c {
+    animation: drift 22s -8s ease-in-out infinite alternate;
+  }
+  .circuit-pulse {
+    animation: pulse 7s linear infinite;
+  }
+  .sky-circuit-b .circuit-pulse {
+    animation-delay: -3.5s;
+  }
+
+  .spiral-arc {
+    transition:
+      stroke-dashoffset 0.5s linear calc(var(--i) * 0.16s),
+      opacity 0.2s linear calc(var(--i) * 0.16s);
+  }
+  /* Na primeira aparição, a espiral é desenhada do centro para fora */
+  .spiral-turn[data-on] .spiral-arc {
+    animation: draw 0.42s linear calc(var(--i) * 0.2s + var(--intro, 0s)) backwards;
+  }
+
+  .twinkle {
+    animation: twinkle 3.6s ease-in-out infinite;
+  }
+  .twinkle-late {
+    animation-delay: -1.8s;
+  }
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .unfold > * {
+    animation: rise 0.45s var(--ease-paper) backwards;
+  }
+  .unfold > :nth-child(2) { animation-delay: 80ms; }
+  .unfold > :nth-child(3) { animation-delay: 130ms; }
+  .unfold > :nth-child(4) { animation-delay: 210ms; }
+  .unfold > :nth-child(n + 5) { animation-delay: 260ms; }
+  .folder {
+    animation: file-in 0.55s var(--ease-paper) backwards;
+    animation-delay: calc(var(--folder) * 35ms);
+  }
+  .tab-in {
+    animation: tab-in 0.5s var(--ease-paper) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .heading-in {
+    animation: heading-in 0.6s var(--ease-paper) backwards;
+  }
+
+  /* Cada divisória tem a sua entrada */
+  .skills > li {
+    animation: star-in 0.45s var(--ease-paper) backwards;
+  }
+  .skills > li:nth-child(2) { animation-delay: 34ms; }
+  .skills > li:nth-child(3) { animation-delay: 55ms; }
+  .skills > li:nth-child(4) { animation-delay: 89ms; }
+  .skills > li:nth-child(n + 5) { animation-delay: 144ms; }
+  .certificates > li {
+    animation: deal 0.55s var(--ease-paper) backwards;
+  }
+  .certificates > li:nth-child(even) { animation-delay: 90ms; }
+
+  @supports (animation-timeline: view()) {
+    .timeline::before {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    .timeline > li > span {
+      animation: star-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 140px;
+    }
+    .orbit {
+      animation: deal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 180px;
+    }
+  }
+
+  /* Microinterações */
+  .nudge-x,
+  .nudge-left,
+  .nudge-up {
+    transition: translate 0.25s var(--ease-paper);
+  }
+  .nudge:hover .nudge-x { translate: 4px 0; }
+  .nudge-back:hover .nudge-left { translate: -4px 0; }
+  .nudge:hover .nudge-up { translate: 2px -2px; }
+}
+
+.button-star {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  color: var(--color-gold);
+  opacity: 0;
+  scale: 0.2;
+  transition: all 0.35s var(--ease-paper);
+}
+button:hover > .button-star,
+button:focus-visible > .button-star {
+  opacity: 1;
+  scale: 1.2;
+  rotate: 90deg;
+}
+
+/* Enquanto a abertura está na frente, o desenho e as entradas esperam */
+:root[data-splash] {
+  --intro: 1.55s;
+}
+:root[data-splash] .rise {
+  animation-delay: 1.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-star,
+  .folder-front,
+  .folder-paper,
+  .folder-back::before,
+  .folder-star,
+  .depth,
+  .sky-layer {
+    transition: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(9vmax, 6vmax, 0) scale(1.12);
+  }
+}
+@keyframes pulse {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+    scale: 0.7;
+    rotate: 45deg;
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes file-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-1.5deg);
+  }
+}
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes heading-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 -0.2em 0);
+  }
+}
+@keyframes star-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(1.2deg);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
